@@ -1,0 +1,67 @@
+services:
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: rag-chromadb
+    environment:
+      CHROMA_SERVER_CORS_ALLOW_ORIGINS: '["*"]'
+    ports:
+      - "8100:8000"
+    volumes:
+      - chroma_data:/data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8000"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis/redis-stack:latest
+    container_name: rag-redis
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-dslp
+    ports:
+      - "8002:8002"
+    env_file:
+      - config.env
+    environment:
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: 8000
+      PYTHONUNBUFFERED: "1"
+      REDIS_HOST: redis
+      # un solo worker senza riciclo: ogni worker carica una copia del modello
+      GUNICORN_WORKERS: "1"
+      GUNICORN_MAX_REQUESTS: "0"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      chromadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+      start_period: 600s
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  redis_data:
+  hf_cache:

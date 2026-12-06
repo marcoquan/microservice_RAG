@@ -1,0 +1,19 @@
+# Secrets — mai committare
+config.env
+
+# Runtime / cache
+chroma_data/
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+*.egg-info/
+dist/
+.env
+plans/
+data/
+.codegraph/
+
+# macOS e strumenti locali
+.DS_Store
+.superpowers/
