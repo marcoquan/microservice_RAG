@@ -550,6 +550,10 @@
         {
           "type": "arrow",
           "id": "el1d"
+        },
+        {
+          "type": "arrow",
+          "id": "el1g"
         }
       ],
       "updated": 1,
@@ -559,10 +563,10 @@
     {
       "id": "elg",
       "type": "text",
-      "x": 443.08,
-      "y": 518.75,
-      "width": 203.84000000000003,
-      "height": 52.5,
+      "x": 427.4,
+      "y": 510,
+      "width": 235.20000000000002,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -574,16 +578,16 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1492008583,
+      "seed": 1089329513,
       "version": 1,
-      "versionNonce": 816288154,
+      "versionNonce": 848932348,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Repository\naccesso al VectorStore,\nnessuna logica di business",
-      "originalText": "Repository\naccesso al VectorStore,\nnessuna logica di business",
+      "text": "Repository\naccesso al VectorStore tramite\nun Connector, senza logica\ndi business",
+      "originalText": "Repository\naccesso al VectorStore tramite\nun Connector, senza logica\ndi business",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
@@ -814,9 +818,9 @@
       "id": "eln",
       "type": "rectangle",
       "x": 960,
-      "y": 245,
+      "y": 238,
       "width": 380,
-      "height": 60,
+      "height": 50,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#d0bfff",
@@ -830,9 +834,9 @@
       "roundness": {
         "type": 3
       },
-      "seed": 608465896,
+      "seed": 608465868,
       "version": 1,
-      "versionNonce": 134106279,
+      "versionNonce": 134106251,
       "isDeleted": false,
       "boundElements": [
         {
@@ -848,7 +852,7 @@
       "id": "elo",
       "type": "text",
       "x": 1032.4,
-      "y": 266.25,
+      "y": 254.25,
       "width": 235.20000000000002,
       "height": 17.5,
       "angle": 0,
@@ -862,9 +866,9 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 535717623,
+      "seed": 534734520,
       "version": 1,
-      "versionNonce": 1859997194,
+      "versionNonce": 1859014091,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
@@ -884,9 +888,9 @@
       "id": "elp",
       "type": "rectangle",
       "x": 960,
-      "y": 325,
+      "y": 303,
       "width": 380,
-      "height": 60,
+      "height": 50,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#d0bfff",
@@ -900,9 +904,9 @@
       "roundness": {
         "type": 3
       },
-      "seed": 608466795,
+      "seed": 608466731,
       "version": 1,
-      "versionNonce": 134107178,
+      "versionNonce": 134107114,
       "isDeleted": false,
       "boundElements": [
         {
@@ -918,7 +922,7 @@
       "id": "elq",
       "type": "text",
       "x": 969.68,
-      "y": 346.25,
+      "y": 319.25,
       "width": 360.64000000000004,
       "height": 17.5,
       "angle": 0,
@@ -932,9 +936,9 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1471785668,
+      "seed": 1469104478,
       "version": 1,
-      "versionNonce": 796065239,
+      "versionNonce": 793384049,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
@@ -954,9 +958,9 @@
       "id": "elr",
       "type": "rectangle",
       "x": 960,
-      "y": 405,
+      "y": 368,
       "width": 380,
-      "height": 60,
+      "height": 50,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#d0bfff",
@@ -970,9 +974,9 @@
       "roundness": {
         "type": 3
       },
-      "seed": 608467694,
+      "seed": 608466922,
       "version": 1,
-      "versionNonce": 134108077,
+      "versionNonce": 134107305,
       "isDeleted": false,
       "boundElements": [
         {
@@ -988,7 +992,7 @@
       "id": "els",
       "type": "text",
       "x": 981.44,
-      "y": 426.25,
+      "y": 384.25,
       "width": 337.12,
       "height": 17.5,
       "angle": 0,
@@ -1002,9 +1006,9 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1031072297,
+      "seed": 1007924690,
       "version": 1,
-      "versionNonce": 355351868,
+      "versionNonce": 332204261,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
@@ -1024,9 +1028,9 @@
       "id": "elt",
       "type": "rectangle",
       "x": 960,
-      "y": 485,
+      "y": 433,
       "width": 380,
-      "height": 60,
+      "height": 50,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#d0bfff",
@@ -1040,14 +1044,18 @@
       "roundness": {
         "type": 3
       },
-      "seed": 608467942,
+      "seed": 608467785,
       "version": 1,
-      "versionNonce": 134108325,
+      "versionNonce": 134108168,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
           "id": "elu"
+        },
+        {
+          "type": "arrow",
+          "id": "el1g"
         }
       ],
       "updated": 1,
@@ -1057,9 +1065,9 @@
     {
       "id": "elu",
       "type": "text",
-      "x": 973.6,
-      "y": 506.25,
-      "width": 352.8,
+      "x": 950.0799999999999,
+      "y": 449.25,
+      "width": 399.84000000000003,
       "height": 17.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1072,16 +1080,16 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 774402431,
+      "seed": 1056636092,
       "version": 1,
-      "versionNonce": 812942348,
+      "versionNonce": 732210121,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "clients — client REST generico (async e sync)",
-      "originalText": "clients — client REST generico (async e sync)",
+      "text": "connectors — connessione ai datastore (Chroma, SQL)",
+      "originalText": "connectors — connessione ai datastore (Chroma, SQL)",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
@@ -1094,9 +1102,9 @@
       "id": "elv",
       "type": "rectangle",
       "x": 960,
-      "y": 565,
+      "y": 498,
       "width": 380,
-      "height": 65,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#d0bfff",
@@ -1110,9 +1118,9 @@
       "roundness": {
         "type": 3
       },
-      "seed": 608468841,
+      "seed": 608467976,
       "version": 1,
-      "versionNonce": 134109224,
+      "versionNonce": 134108359,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1127,9 +1135,9 @@
     {
       "id": "elw",
       "type": "text",
-      "x": 954,
-      "y": 580,
-      "width": 392.00000000000006,
+      "x": 965.76,
+      "y": 515.5,
+      "width": 368.48,
       "height": 35,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1142,16 +1150,16 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1353669897,
+      "seed": 276615095,
       "version": 1,
-      "versionNonce": 133304924,
+      "versionNonce": 610122308,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "configs (pydantic-settings) · loggers e middleware\nGET /health · eccezioni",
-      "originalText": "configs (pydantic-settings) · loggers e middleware\nGET /health · eccezioni",
+      "text": "configs (pydantic-settings) · loggers e\nmiddleware di log delle richieste · GET /health",
+      "originalText": "configs (pydantic-settings) · loggers e\nmiddleware di log delle richieste · GET /health",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
@@ -1191,7 +1199,7 @@
         },
         {
           "type": "arrow",
-          "id": "el1g"
+          "id": "el1i"
         }
       ],
       "updated": 1,
@@ -1265,11 +1273,11 @@
         },
         {
           "type": "arrow",
-          "id": "el1g"
+          "id": "el1i"
         },
         {
           "type": "arrow",
-          "id": "el1h"
+          "id": "el1j"
         }
       ],
       "updated": 1,
@@ -1343,11 +1351,11 @@
         },
         {
           "type": "arrow",
-          "id": "el1h"
+          "id": "el1j"
         },
         {
           "type": "arrow",
-          "id": "el1i"
+          "id": "el1k"
         }
       ],
       "updated": 1,
@@ -1421,11 +1429,11 @@
         },
         {
           "type": "arrow",
-          "id": "el1i"
+          "id": "el1k"
         },
         {
           "type": "arrow",
-          "id": "el1j"
+          "id": "el1l"
         }
       ],
       "updated": 1,
@@ -1499,7 +1507,7 @@
         },
         {
           "type": "arrow",
-          "id": "el1j"
+          "id": "el1l"
         }
       ],
       "updated": 1,
@@ -1979,6 +1987,104 @@
     {
       "id": "el1g",
       "type": "arrow",
+      "x": 545,
+      "y": 585,
+      "width": 415,
+      "height": 158,
+      "angle": 0,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1858048926,
+      "version": 1,
+      "versionNonce": 17894595,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          340,
+          31
+        ],
+        [
+          340,
+          -127
+        ],
+        [
+          415,
+          -127
+        ]
+      ],
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "elf",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "elt",
+        "focus": 0,
+        "gap": 2
+      }
+    },
+    {
+      "id": "el1h",
+      "type": "text",
+      "x": 653.12,
+      "y": 607.875,
+      "width": 123.76,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 28440022,
+      "version": 1,
+      "versionNonce": 555943203,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "usa il connettore",
+      "originalText": "usa il connettore",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "el1i",
+      "type": "arrow",
       "x": 450,
       "y": 810,
       "width": 25,
@@ -2027,7 +2133,7 @@
       }
     },
     {
-      "id": "el1h",
+      "id": "el1j",
       "type": "arrow",
       "x": 680,
       "y": 810,
@@ -2077,7 +2183,7 @@
       }
     },
     {
-      "id": "el1i",
+      "id": "el1k",
       "type": "arrow",
       "x": 910,
       "y": 810,
@@ -2127,7 +2233,7 @@
       }
     },
     {
-      "id": "el1j",
+      "id": "el1l",
       "type": "arrow",
       "x": 1140,
       "y": 810,
@@ -2177,7 +2283,7 @@
       }
     },
     {
-      "id": "el1k",
+      "id": "el1m",
       "type": "text",
       "x": 331.52,
       "y": 14,
@@ -2213,7 +2319,7 @@
       "autoResize": true
     },
     {
-      "id": "el1l",
+      "id": "el1n",
       "type": "text",
       "x": 363.99999999999994,
       "y": 52,

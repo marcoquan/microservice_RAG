@@ -30,7 +30,7 @@ ogni funzionalità segue la stessa struttura a livelli.
 ![Architettura generale del microservizio](docs/diagrams/architettura-generale.png)
 
 - **`src/core`** contiene il dominio: Router → Mapper → Service → Repository, più Model, Entity, Request e Response.
-- **`src/common`** contiene l'infrastruttura condivisa, senza logica di business.
+- **`src/common`** contiene l'infrastruttura condivisa, senza logica di business: tra l'altro i **connettori** ai datastore, che i repository ricevono nel costruttore.
 - **All'avvio** `@service` registra le classi, il resolver le istanzia in ordine topologico leggendo i type hint di `__init__`, `AppContext` le conserva e `lifespan` coordina startup e shutdown.
 
 ### Il sistema RAG
@@ -108,11 +108,10 @@ La risposta contiene `answer` e `sources` (i blocchi usati). Per sviluppare, tes
 7. [Lo script lifespan — startup e shutdown](#lo-script-lifespan--startup-e-shutdown)
 8. [La classe base _Service](#la-classe-base-_service)
 9. [Come aggiungere un endpoint al prototipo RAG](#come-aggiungere-un-endpoint-al-prototipo-rag)
-10. [Il client HTTP generico](#il-client-http-generico)
-11. [Configurazione e variabili d'ambiente](#configurazione-e-variabili-dambiente)
-12. [Avvio dell'applicazione](#avvio-dellapplicazione)
-13. [Flussi RAG end-to-end](#flussi-rag-end-to-end)
-14. [Convenzioni](#convenzioni)
+10. [Configurazione e variabili d'ambiente](#configurazione-e-variabili-dambiente)
+11. [Avvio dell'applicazione](#avvio-dellapplicazione)
+12. [Flussi RAG end-to-end](#flussi-rag-end-to-end)
+13. [Convenzioni](#convenzioni)
 
 ---
 
@@ -179,30 +178,25 @@ Il sistema si basa su un framework di **Dependency Injection** in Python puro ch
     │   │   ├── flat_window_chunking_strategy.py  # Finestra di frasi (txt, pdf, docx)
     │   │   └── markdown_chunking_strategy.py     # Per titoli (.md)
     │   │
+    │   ├── connectors/               # Connessione ai datastore (SQL, vector DB, ...)
+    │   │   ├── _connector.py         # Base astratta: post_construct, ping, close
+    │   │   └── chroma_connector.py   # ChromaDB (client HTTP, collection)
+    │   │
+    │   ├── repositories/
+    │   │   └── _repository.py       # Base generica _Repository[Connettore]: log ed errori
+    │   │
     │   ├── loggers/
     │   │   ├── logger.py             # Factory del logger Python standard
     │   │   └── middleware_logger.py  # Middleware HTTP: logga ogni richiesta con timing
     │   │
     │   ├── configs/
     │   │   ├── gunicorn_config.py    # Configurazione Gunicorn via pydantic-settings
-    │   │   ├── guardrail_config.py   # Config per guardrail (enable/disable)
     │   │   ├── anthropic_config.py   # Config SDK Anthropic (api_key, model, max_tokens)
     │   │   ├── chroma_config.py      # Config ChromaDB HTTP client (host, port, collection)
     │   │   ├── langsmith_config.py   # Config LangSmith tracing (project, run_name, tags)
     │   │   ├── redis_config.py       # Config Redis semantic cache (host, port, ttl, threshold)
     │   │   ├── embedding_config.py   # Modello di embedding, device, batch (EMBEDDING_*)
     │   │   ├── chunking_config.py    # Dimensioni dei chunk (CHUNKING_*)
-    │   │   └── new_session_messagge_config.py  # Config di esempio del template
-    │   │
-    │   ├── clients/
-    │   │   └── generic_rest_client/  # Client HTTP asincrono/sincrono riutilizzabile
-    │   │       ├── rest_clients/
-    │   │       │   ├── async_rest_client.py  # Client asincrono con httpx
-    │   │       │   └── sync_rest_client.py   # Client sincrono
-    │   │       └── rest_client_core/
-    │   │           ├── models.py     # HttpMethod enum, TypeVar T
-    │   │           ├── exceptions.py # HTTPError, TimeoutError, ConnectionError, ecc.
-    │   │           └── utils.py      # build_request, validate_response, build_url, ecc.
     │   │
     │   ├── routers/
     │   │   └── health_router.py      # GET /health — sempre presente
@@ -223,7 +217,7 @@ Il sistema si basa su un framework di **Dependency Injection** in Python puro ch
         ├── responses/                # Pydantic models per le response HTTP in uscita
         ├── routers/                  # APIRouter FastAPI (endpoint HTTP)
         ├── mappers/                  # Conversione tra livelli: request -> model -> response
-        └── repositories/             # Accesso al VectorStore persistente
+        └── repositories/             # Repository (_Repository[Connettore]): accesso al VectorStore
 ```
 
 ### Regola d'oro sulla struttura
@@ -245,6 +239,32 @@ lavorano insieme in sequenza durante l'avvio dell'app:
 service_registry.py  →  dependency_resolver.py  →  app_context.py  →  lifespan.py
     (registra)               (istanzia)              (conserva)          (coordina)
 ```
+
+---
+
+## Repository e connettori
+
+Un **connettore** (`src/common/connectors/`) possiede la connessione a un datastore e il suo ciclo di vita
+(`post_construct`, `ping`, `close`). Un **repository** (`src/core/repositories/`) usa un connettore per
+leggere e scrivere i dati, senza logica di business. Entrambi sono registrati con `@service`, quindi il
+resolver li crea per primi i connettori e li inietta nei repository.
+
+`_Repository` è generico sul tipo di connettore, così lo stesso schema vale per SQL e per vector database:
+
+```python
+@service
+class VectorStoreRepository(_Repository[ChromaConnector]):
+
+    def __init__(self, connector: ChromaConnector) -> None:   # il resolver legge questo type hint
+        super().__init__(connector)
+
+    @_Repository._log_and_handle_errors
+    async def search(self, ...): ...
+```
+
+Per aggiungere un nuovo datastore: una classe `XConnector(_Connector)` con `@service`, e repository
+`_Repository[XConnector]` che dichiarano `connector: XConnector` nel proprio `__init__`. Se il
+connettore non è dichiarato, l'avvio fallisce subito con un errore esplicito.
 
 ---
 
@@ -749,47 +769,6 @@ __all__ = [MessageService]
 
 Questo garantisce che `@service` venga eseguito (e la classe registrata in `SERVICE_REGISTRY`)
 prima che `lifespan()` venga chiamato da FastAPI.
-
----
-
-## Il client HTTP generico
-
-**File**: `src/common/clients/generic_rest_client/`
-
-Per comunicare con un altro microservizio, crea un client registrato come servizio:
-
-```python
-from src.common.core import service
-from src.common.services import _Service
-from src.common.clients.generic_rest_client.rest_clients.async_rest_client import AsyncRestClient
-from src.common.clients.generic_rest_client.rest_client_core.models import HttpMethod
-from src.core.responses.other_response import OtherResponse
-
-@service
-class OtherServiceClient(_Service):
-    def __init__(self):
-        self._client = AsyncRestClient(
-            service_name="other-service",
-            api_base_url="http://other-service",
-            port=8003,
-            timeout=30.0
-        )
-
-    @_Service._log_and_handle_errors
-    async def get_data(self, resource_id: str) -> OtherResponse:
-        return await self._client.send_request(
-            http_method=HttpMethod.GET,
-            response_type=OtherResponse,
-            resource=f"/data/{resource_id}"
-        )
-```
-
-Il client gestisce automaticamente:
-- Serializzazione/deserializzazione JSON <-> modelli Pydantic
-- Timeout configurabile
-- Errori HTTP tipizzati: `HTTPError`, `TimeoutError`, `ConnectionError`, `ResponseParseError`
-- Streaming SSE (via `send_streaming_request`)
-- Upload multipart
 
 ---
 

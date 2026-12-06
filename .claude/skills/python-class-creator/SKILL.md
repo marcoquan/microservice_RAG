@@ -29,9 +29,9 @@ appartiene: questo determina dove va il file, quali classi base estende e quali 
 | Request HTTP | `src/core/requests/` | `BaseModel` (Pydantic) | nessuno |
 | Response HTTP | `src/core/responses/` | `BaseModel` (Pydantic) | nessuno |
 | Endpoint HTTP | `src/core/routers/` | nessuno | nessuno (usa `APIRouter`) |
-| Client HTTP verso altro ms | `src/core/clients/` | `_Service` | `@service` |
 | Configurazione env | `src/common/configs/` | `BaseSettings` (pydantic-settings) | nessuno |
-| Repository (DB/storage) | `src/core/repositories/` | `_Service` | `@service` |
+| Repository (DB/storage) | `src/core/repositories/` | `_Repository[XConnector]` | `@service` |
+| Connettore a un datastore | `src/common/connectors/` | `_Connector` | `@service` |
 | Agente LLM | `src/core/agents/` | `_Service` | `@service` |
 | Entità ORM | `src/core/entities/` | dipende dall'ORM | nessuno |
 
@@ -353,42 +353,7 @@ class MyService(_Service):
 
 ---
 
-## 6. Client verso altri microservizi
-
-I client verso altri microservizi sono anch'essi Service (usano `@service`) perché
-possono essere iniettati in altri Service.
-
-```python
-# src/core/clients/other_service_client.py
-from src.common.core import service
-from src.common.services import _Service
-from src.common.clients.generic_rest_client.rest_clients.async_rest_client import AsyncRestClient
-from src.common.clients.generic_rest_client.rest_client_core.models import HttpMethod
-from src.core.responses.other_response import OtherResponse
-
-@service
-class OtherServiceClient(_Service):
-
-    def __init__(self):
-        self._client = AsyncRestClient(
-            service_name="other-service",
-            api_base_url="http://other-service",
-            port=8003,
-            timeout=30.0
-        )
-
-    @_Service._log_and_handle_errors
-    async def get_data(self, resource_id: str) -> OtherResponse:
-        return await self._client.send_request(
-            http_method=HttpMethod.GET,
-            response_type=OtherResponse,
-            resource=f"/data/{resource_id}"
-        )
-```
-
----
-
-## 7. Checklist per non dimenticare nulla
+## 6. Checklist per non dimenticare nulla
 
 Quando crei un nuovo Service, spunta tutti e tre:
 
@@ -404,7 +369,7 @@ Quando crei un nuovo Router:
 
 ---
 
-## 8. Sequenza consigliata per un nuovo endpoint completo
+## 7. Sequenza consigliata per un nuovo endpoint completo
 
 Se stai aggiungendo una funzionalità end-to-end, segui questo ordine:
 

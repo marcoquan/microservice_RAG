@@ -33,7 +33,7 @@ Ogni feature **deve** seguire questa struttura, senza eccezioni:
 | **Request** | `src/core/requests/` | Contratto HTTP in entrata |
 | **Response** | `src/core/responses/` | Contratto HTTP in uscita |
 | **Mapper** | `src/core/mappers/` | Conversione tra i livelli (no logica di business) |
-| **Repository** | `src/core/repositories/` | Accesso al VectorStore persistente — nessuna logica di business |
+| **Repository** | `src/core/repositories/` | Accesso al VectorStore persistente — nessuna logica di business; eredita `_Repository[Connettore]` e ha `@service` |
 | **Service** | `src/core/services/` | Logica di business (deve avere `@service` e ereditare `_Service`) |
 | **Router** | `src/core/routers/` | Endpoint HTTP, delega sempre al Service |
 
@@ -43,7 +43,7 @@ Ogni feature **deve** seguire questa struttura, senza eccezioni:
 |---|---|---|
 | **Agents** | `src/common/agents/` | Chiamate verso LLM |
 | **Embeddings** | `src/common/embeddings/` | Conversione testo → vettore (adapter puro) |
-| **Clients** | `src/common/clients/` | Wrapper per altri servizi esterni |
+| **Connectors** | `src/common/connectors/` | Connessione a un datastore (ChromaDB, SQL, ...): eredita `_Connector`, ha `@service` |
 
 ---
 
