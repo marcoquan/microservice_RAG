@@ -5,6 +5,7 @@ import chromadb
 import pytest
 
 from src.common.configs.chunking_config import settings as chunking_settings
+from src.common.connectors import ChromaConnector
 from src.common.embeddings.embedding_provider import EmbeddingProvider
 from src.core.entities.document import Document
 from src.core.mappers.ingest_mapper import IngestMapper
@@ -41,8 +42,10 @@ def small_chunks(monkeypatch):
 
 @pytest.fixture
 def repository():
-    repo = VectorStoreRepository()
-    repo._collection = chromadb.EphemeralClient().create_collection(f"test_{uuid.uuid4().hex}")
+    connector = ChromaConnector()
+    connector._client = chromadb.EphemeralClient()
+    repo = VectorStoreRepository(connector)
+    repo._collection = connector._client.create_collection(f"test_{uuid.uuid4().hex}")
     return repo
 
 

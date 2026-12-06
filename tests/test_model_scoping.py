@@ -3,6 +3,7 @@ import asyncio
 import chromadb
 
 from src.common.agents import claude_agent
+from src.common.connectors import ChromaConnector, chroma_connector
 from src.common.configs.embedding_config import settings as emb
 from src.common.embeddings.naming import model_scoped_name
 from src.core.repositories import vector_store_repository as repo_module
@@ -10,11 +11,13 @@ from src.core.repositories import vector_store_repository as repo_module
 
 def test_each_model_uses_its_own_collection(monkeypatch):
     client = chromadb.EphemeralClient()
-    monkeypatch.setattr(repo_module.chromadb, "HttpClient", lambda **kw: client)
+    monkeypatch.setattr(chroma_connector.chromadb, "HttpClient", lambda **kw: client)
+    connector = ChromaConnector()
+    asyncio.run(connector.post_construct())
     names = []
     for model in ("org/a", "org/b"):
         monkeypatch.setattr(emb, "model", model)
-        repo = repo_module.VectorStoreRepository()
+        repo = repo_module.VectorStoreRepository(connector)
         asyncio.run(repo.post_construct())
         names.append(repo._collection.name)
     assert names == [model_scoped_name("rag_documents", m) for m in ("org/a", "org/b")]
